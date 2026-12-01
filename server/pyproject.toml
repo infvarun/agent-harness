@@ -1,0 +1,26 @@
+[project]
+name = "agent-harness"
+version = "0.1.0"
+description = "Embeddable Copilot-style agent server: FastAPI router on the Microsoft Copilot SDK with local Ollama models"
+requires-python = ">=3.11"
+dependencies = [
+  "microsoft-copilot-sdk>=2.0.5,<3",
+  "fastapi>=0.110",
+  "httpx>=0.27",
+  "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "uvicorn>=0.29"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agent_harness"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: runs the real Copilot runtime against a fake OpenAI-compatible server"]

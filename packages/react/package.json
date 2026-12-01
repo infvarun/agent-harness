@@ -1,0 +1,38 @@
+{
+  "name": "@agent-harness/react",
+  "version": "0.1.0",
+  "description": "Embeddable Copilot-style chat panel for agent-harness (React component + <agent-panel> web component)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/agent-harness.css",
+    "./element": {
+      "import": "./dist/element/agent-panel.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css",
+    "./dist/element/*"
+  ],
+  "scripts": {
+    "build": "vite build && vite build -c vite.element.config.ts && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@agent-harness/client": "0.1.0",
+    "dompurify": "3.3.1",
+    "marked": "16.4.1"
+  }
+}

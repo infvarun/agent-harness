@@ -1,0 +1,43 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  font-family: system-ui, sans-serif;
+  background: #f6f6f9;
+  color: #1c1b22;
+}
+.demo {
+  display: flex;
+  height: 100%;
+}
+.demo-main {
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
+}
+.demo-main > * {
+  max-width: 640px;
+}
+.demo-panel {
+  width: 420px;
+  max-width: 100%;
+  border-left: 1px solid #d9d9e1;
+}
+@media (max-width: 800px) {
+  .demo {
+    flex-direction: column;
+  }
+  .demo-main {
+    padding: 16px;
+  }
+  .demo-panel {
+    width: 100%;
+    flex: 1;
+    min-height: 560px;
+    border-left: 0;
+    border-top: 1px solid #d9d9e1;
+  }
+}
